@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESPECT HUB | منصة ريسبكت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-2: #171c2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --glow: rgba(225, 29, 72, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(17, 21, 32, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 22px;
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 6px 20px var(--glow);
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #be123c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px var(--glow);
+    }
+
+    .sound-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--accent-2);
+    }
+
+    .hero {
+      margin-top: 28px;
+      background: linear-gradient(145deg, rgba(23, 28, 43, 0.92), rgba(14, 18, 28, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .hero h2 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 0.98rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 18px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-2);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .section {
+      display: none;
+      margin-top: 28px;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-width: 250px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .channel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.22s ease;
+    }
+
+    .channel-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rank-pill {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .subs-pill {
+      background: rgba(225, 29, 72, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .channel-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .channel-handle {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .channel-bio {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .channel-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .channel-meta span {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .analysis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .analysis-tag {
+      align-self: flex-start;
+      background: rgba(225, 29, 72, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .analysis-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .analysis-card p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .analysis-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .analysis-points li::before {
+      content: "• ";
+      color: var(--accent-2);
+      font-weight: bold;
+    }
+
+    .analysis-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: auto;
+    }
+
+    .banners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .banner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .banner-preview {
+      width: 100%;
+      aspect-ratio: 16 / 6.5;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: block;
+    }
+
+    .banner-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .banner-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--accent), #be123c);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .action-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent-2);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">R</div>
+        <div>
+          <h1>RESPECT HUB</h1>
+          <p>قنوات ريسبكت • تحليلات • بنرات دسكورد</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+        <button class="tab-btn active" data-tab="channels">1. القنوات</button>
+        <button class="tab-btn" data-tab="analysis">2. التحليلات</button>
+        <button class="tab-btn" data-tab="banners">3. بنرات دسكورد</button>
+      </nav>
+
+      <button class="sound-btn" id="soundToggle" type="button">🔊 الصوت: يعمل</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>منصة <span>ريسبكت</span> الاحترافية</h2>
+        <p>ترتيب 50 قناة من الأعلى إلى الأصغر حسب المتابعين مع تفاصيل القناة فقط، وقسم تحليلات مفصّلة، ومعرض بنرات دسكورد جاهزة.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong id="channelsCount">0</strong>
+          <span>قنوات مرتبة</span>
+        </div>
+        <div class="stat-box">
+          <strong id="analysisCount">0</strong>
+          <span>تحليلات منشورة</span>
+        </div>
+        <div class="stat-box">
+          <strong id="bannersCount">0</strong>
+          <span>بنرات دسكورد</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section active" id="channels">
+      <div class="section-head">
+        <h3>القنوات (من الأعلى إلى الأصغر حسب المتابعين)</h3>
+        <input type="text" class="search-input" id="channelSearch" placeholder="ابحث باسم القناة أو التخصص..." />
+      </div>
+      <div class="channels-grid" id="channelsGrid"></div>
+    </section>
+
+    <section class="section" id="analysis">
+      <div class="section-head">
+        <h3>التحليلات الاحترافية</h3>
+        <input type="text" class="search-input" id="analysisSearch" placeholder="ابحث في التحليلات..." />
+      </div>
+      <div class="analysis-grid" id="analysisGrid"></div>
+    </section>
+
+    <section class="section" id="banners">
+      <div class="section-head">
+        <h3>بنرات دسكورد</h3>
+        <input type="text" class="search-input" id="bannerSearch" placeholder="ابحث عن بنر..." />
+      </div>
+      <div class="banners-grid" id="bannersGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ===========================
+       1. بيانات القنوات (50 قناة - بدون فيديوهات)
+       مرتبة تلقائياً من الأعلى إلى الأصغر حسب subscribers
+       =========================== */
+    const CHANNELS_DATA = [
+      { name: "قناة ريسبكت الرسمية", handle: "@respect_official_01", subscribers: 1450000, category: "سيناريوهات ورول بلاي", bio: "تغطية أبرز لقطات ومواقف ريسبكت بأسلوب سرد واضح ومونتاج نظيف.", country: "الخليج", url: "https://youtube.com" },
+      { name: "أرشيف المدينة", handle: "@city_archive_02", subscribers: 1180000, category: "أحداث وتحليلات", bio: "متابعة مستمرة لأبرز الأحداث والمواجهات داخل مجتمع ريسبكت.", country: "السعودية", url: "https://youtube.com" },
+      { name: "عدسة الرول بلاي", handle: "@rp_lens_03", subscribers: 960000, category: "لقطات ومواقف", bio: "تركيز على التفاصيل الدقيقة، الحوارات، واللقطات المميزة.", country: "العراق", url: "https://youtube.com" },
+      { name: "ملفات الشارع", handle: "@street_files_04", subscribers: 840000, category: "قصص شخصيات", bio: "عرض مسارات الشخصيات وتطورها داخل السيرفر بشكل منظم.", country: "الكويت", url: "https://youtube.com" },
+      { name: "سجل الليل", handle: "@night_log_05", subscribers: 730000, category: "مواجهات وتفاوض", bio: "توثيق أبرز الليالي الحماسية والمواقف التفاوضية.", country: "الإمارات", url: "https://youtube.com" },
+      { name: "نبض السيرفر", handle: "@server_pulse_06", subscribers: 650000, category: "أخبار وتغطيات", bio: "متابعة سريعة لأبرز المستجدات واللحظات اللافتة.", country: "قطر", url: "https://youtube.com" },
+      { name: "ظلال المدينة", handle: "@city_shadows_07", subscribers: 590000, category: "سيناريوهات درامية", bio: "طرح سيناريوهات حوارية ودرامية بطابع واقعي.", country: "البحرين", url: "https://youtube.com" },
+      { name: "ذروة الحدث", handle: "@peak_event_08", subscribers: 540000, category: "لقطات حاسمة", bio: "اختيار أبرز اللحظات الفارقة في مختلف المواجهات.", country: "عُمان", url: "https://youtube.com" },
+      { name: "مختبر المشاهد", handle: "@scene_lab_09", subscribers: 495000, category: "إخراج ومونتاج", bio: "إبراز جماليات التصوير والإخراج داخل العالم الافتراضي.", country: "الأردن", url: "https://youtube.com" },
+      { name: "رواة المدينة", handle: "@city_storytellers_10", subscribers: 455000, category: "قصص وحكايات", bio: "سرد قصص الشخصيات من زوايا متعددة ومشوقة.", country: "مصر", url: "https://youtube.com" },
+      { name: "خط المواجهة", handle: "@frontline_rp_11", subscribers: 420000, category: "أكشن وتكتيك", bio: "متابعة المواقف السريعة والتحركات التكتيكية.", country: "السعودية", url: "https://youtube.com" },
+      { name: "صوت الحارة", handle: "@hood_voice_12", subscribers: 390000, category: "حوارات وواقعية", bio: "مواقف يومية وحوارات تعكس طبيعة الشخصيات.", country: "العراق", url: "https://youtube.com" },
+      { name: "دائرة القرار", handle: "@decision_circle_13", subscribers: 365000, category: "تحليل مواقف", bio: "قراءة تفصيلية للقرارات والنتائج في المواقف الصعبة.", country: "الكويت", url: "https://youtube.com" },
+      { name: "فلاش ريسبكت", handle: "@respect_flash_14", subscribers: 340000, category: "مقتطفات سريعة", bio: "مقتطفات مركّزة وسريعة الإيقاع لمحبي المتابعة السريعة.", country: "الإمارات", url: "https://youtube.com" },
+      { name: "ممر الأسرار", handle: "@secrets_lane_15", subscribers: 318000, category: "غموض وتحقيق", bio: "تتبع الخيوط والأحداث الغامضة داخل القصة.", country: "قطر", url: "https://youtube.com" },
+      { name: "توقيت الذروة", handle: "@prime_time_16", subscribers: 298000, category: "أحداث كبرى", bio: "تغطية الأحداث الكبيرة واللحظات المفصلية.", country: "البحرين", url: "https://youtube.com" },
+      { name: "زاوية حرة", handle: "@free_angle_17", subscribers: 278000, category: "لقطات متنوعة", bio: "تنوع في المحتوى بين الكوميديا والجدية والتشويق.", country: "عُمان", url: "https://youtube.com" },
+      { name: "نقطة التقاء", handle: "@meeting_point_18", subscribers: 260000, category: "مفاوضات وحوار", bio: "توثيق جلسات التفاوض والمواجهات اللفظية.", country: "السعودية", url: "https://youtube.com" },
+      { name: "أفق الرول بلاي", handle: "@rp_horizon_19", subscribers: 244000, category: "تجارب وأفكار", bio: "تقديم أفكار جديدة وزوايا غير تقليدية في اللعب.", country: "الأردن", url: "https://youtube.com" },
+      { name: "نبض الشارع", handle: "@street_beat_20", subscribers: 228000, category: "مواقف يومية", bio: "رصد تفاصيل الحياة اليومية داخل السيرفر.", country: "مصر", url: "https://youtube.com" },
+      { name: "ساعة الصفر", handle: "@zero_hour_21", subscribers: 214000, category: "لحظات حاسمة", bio: "التركيز على الدقائق الأخيرة والحاسمة في السيناريوهات.", country: "العراق", url: "https://youtube.com" },
+      { name: "مفكرة المدينة", handle: "@city_journal_22", subscribers: 198000, category: "توثيق وتاريخ", bio: "حفظ أبرز المحطات والذكريات في أرشيف منظم.", country: "الكويت", url: "https://youtube.com" },
+      { name: "كواليس المشهد", handle: "@scene_backstage_23", subscribers: 185000, category: "تفاصيل وكواليس", bio: "إلقاء نظرة على التفاصيل الصغيرة التي تصنع الفارق.", country: "الإمارات", url: "https://youtube.com" },
+      { name: "عاصفة القرار", handle: "@decision_storm_24", subscribers: 172000, category: "مواجهات حادة", bio: "تغطية المواقف الساخنة والقرارات الجريئة.", country: "قطر", url: "https://youtube.com" },
+      { name: "ركن الحكاية", handle: "@story_corner_25", subscribers: 161000, category: "سرد قصصي", bio: "مقاطع تعتمد على السرد الواضح وبناء القصة.", country: "البحرين", url: "https://youtube.com" },
+      { name: "موجة ريسبكت", handle: "@respect_wave_26", subscribers: 150000, category: "متابعة مستمرة", bio: "محتوى منتظم يواكب أبرز الأحداث في السيرفر.", country: "عُمان", url: "https://youtube.com" },
+      { name: "حدود اللعبة", handle: "@game_limits_27", subscribers: 139000, category: "تحديات ومواقف", bio: "مواقف تختبر سرعة البديهة وحسن التصرف.", country: "السعودية", url: "https://youtube.com" },
+      { name: "سجل الأبطال", handle: "@heroes_log_28", subscribers: 129000, category: "شخصيات بارزة", bio: "إبراز الشخصيات المؤثرة وتطورات مسارها.", country: "الأردن", url: "https://youtube.com" },
+      { name: "عدسة الليل", handle: "@night_lens_29", subscribers: 120000, category: "مشاهد مسائية", bio: "توثيق اللقطات والأجواء الليلية المميزة.", country: "مصر", url: "https://youtube.com" },
+      { name: "نبراس المشهد", handle: "@scene_beacon_30", subscribers: 112000, category: "اختيارات مميزة", bio: "تجميع أبرز المشاهد المتقنة والواضحة.", country: "العراق", url: "https://youtube.com" },
+      { name: "خطوات واثقة", handle: "@confident_steps_31", subscribers: 104000, category: "تخطيط وتنفيذ", bio: "متابعة الخطط المرسومة وكيفية تنفيذها.", country: "الكويت", url: "https://youtube.com" },
+      { name: "صدى المدينة", handle: "@city_echo_32", subscribers: 96000, category: "أصداء وأحداث", bio: "متابعة ردود الفعل والأحداث المتلاحقة.", country: "الإمارات", url: "https://youtube.com" },
+      { name: "منصة اللقطات", handle: "@clips_hub_33", subscribers: 89000, category: "مقاطع مختارة", bio: "مقاطع منتقاة بعناية لسهولة المشاهدة.", country: "قطر", url: "https://youtube.com" },
+      { name: "ورشة السيناريو", handle: "@scenario_lab_34", subscribers: 82000, category: "أفكار وسيناريو", bio: "التركيز على جودة الفكرة وتسلسل الأحداث.", country: "البحرين", url: "https://youtube.com" },
+      { name: "عين الرقيب", handle: "@observer_eye_35", subscribers: 76000, category: "ملاحظات وتحليل", bio: "قراءة هادئة للتفاصيل والسلوكيات داخل اللعب.", country: "عُمان", url: "https://youtube.com" },
+      { name: "نبض المساء", handle: "@evening_pulse_36", subscribers: 70000, category: "سهرات ومواقف", bio: "تغطية أبرز ما يدور في الفترات المسائية.", country: "السعودية", url: "https://youtube.com" },
+      { name: "مرافئ القصة", handle: "@story_ports_37", subscribers: 64500, category: "فصول درامية", bio: "تقسيم الأحداث إلى فصول واضحة ومترابطة.", country: "الأردن", url: "https://youtube.com" },
+      { name: "بوابة الحدث", handle: "@event_gate_38", subscribers: 59000, category: "تغطيات خاصة", bio: "توثيق اللحظات الخاصة والمواقف الاستثنائية.", country: "مصر", url: "https://youtube.com" },
+      { name: "جسر التواصل", handle: "@comm_bridge_39", subscribers: 54000, category: "حوارات ومناقشات", bio: "التركيز على الحوار المتبادل وإدارة النقاش.", country: "العراق", url: "https://youtube.com" },
+      { name: "سجل اللحظة", handle: "@moment_log_40", subscribers: 49500, category: "لقطات فورية", bio: "التقاط اللحظات غير المتوقعة في وقتها.", country: "الكويت", url: "https://youtube.com" },
+      { name: "مدار الرول بلاي", handle: "@rp_orbit_41", subscribers: 45000, category: "محتوى متنوع", bio: "تغطية شاملة لعدة أنماط داخل السيرفر.", country: "الإمارات", url: "https://youtube.com" },
+      { name: "قلم التوثيق", handle: "@doc_pen_42", subscribers: 41000, category: "ملخصات وتقارير", bio: "عرض الأحداث بأسلوب مختصر وواضح.", country: "قطر", url: "https://youtube.com" },
+      { name: "نقطة تحول", handle: "@turning_point_43", subscribers: 37500, category: "منعطفات القصة", bio: "إبراز اللحظات التي تغيّر مجرى الأحداث.", country: "البحرين", url: "https://youtube.com" },
+      { name: "واحة اللقطات", handle: "@clips_oasis_44", subscribers: 34000, category: "مقاطع هادئة وممتعة", bio: "مقاطع مريحة للمشاهدة بأسلوب بسيط.", country: "عُمان", url: "https://youtube.com" },
+      { name: "ساعة الحسم", handle: "@decisive_hour_45", subscribers: 30500, category: "مواجهات أخيرة", bio: "توثيق المواقف النهائية والحاسمة.", country: "السعودية", url: "https://youtube.com" },
+      { name: "أثر الخطوة", handle: "@step_trace_46", subscribers: 27000, category: "تأثير القرارات", bio: "متابعة أثر كل قرار على مجريات اللعب.", country: "الأردن", url: "https://youtube.com" },
+      { name: "دفتر المشاهد", handle: "@scenes_book_47", subscribers: 24000, category: "أرشيف مصغر", bio: "تجميع لقطات متنوعة في مكان واحد.", country: "مصر", url: "https://youtube.com" },
+      { name: "نجم اللقطة", handle: "@shot_star_48", subscribers: 21000, category: "لقطات مميزة", bio: "إبراز اللقطات اللافتة والممتعة.", country: "العراق", url: "https://youtube.com" },
+      { name: "موجز المدينة", handle: "@city_brief_49", subscribers: 18500, category: "ملخص سريع", bio: "موجز مختصر لأبرز المواقف والأحداث.", country: "الكويت", url: "https://youtube.com" },
+      { name: "بداية المسار", handle: "@path_start_50", subscribers: 15000, category: "بدايات وتجارب", bio: "متابعة البدايات والتجارب الجديدة في المجتمع.", country: "الإمارات", url: "https://youtube.com" }
+    ];
+
+    /* ===========================
+       2. بيانات التحليلات الاحترافية
+       =========================== */
+    const ANALYSIS_DATA = [
+      {
+        tag: "تحليل أداء وسلوك",
+        title: "تحليل أسلوب إدارة المواقف تحت الضغط",
+        summary: "قراءة معمقة لكيفية تعامل الشخصية مع القرارات السريعة، التفاوض، وضبط ردود الفعل دون فقدان التماسك في السيناريو.",
+        points: [
+          "نقطة قوة: ثبات القرار في اللحظات الحرجة.",
+          "نقطة تطوير: تقليل الاستعجال قبل جمع المعطيات.",
+          "التقييم العام: أداء متزن وواقعي."
+        ],
+        date: "تحديث حديث",
+        author: "فريق التحليل"
+      },
+      {
+        tag: "تحليل تفاعل ومحتوى",
+        title: "لماذا تنجح المقاطع القصيرة المركّزة في ريسبكت؟",
+        summary: "الجمهور يتفاعل بسرعة مع الفكرة الواضحة والمقدمة المباشرة واللقطة الحاسمة دون إطالة مملة.",
+        points: [
+          "الوضوح من أول 5 ثوانٍ يرفع نسبة الاستمرار.",
+          "جودة الصوت وتوازن الموسيقى يرفعان الاحترافية.",
+          "العنوان الدقيق يضاعف النقرات."
+        ],
+        date: "تحديث حديث",
+        author: "فريق التحليل"
+      }
+    ];
+
+    /* ===========================
+       3. بيانات بنرات دسكورد
+       =========================== */
+    const BANNERS_DATA = [
+      {
+        title: "بنر ريسبكت الأحمر الفاخر",
+        size: "960 × 540",
+        image: "https://placehold.co/960x540/141824/e11d48?text=RESPECT+DISCORD+BANNER+01",
+        downloadUrl: "https://placehold.co/960x540/141824/e11d48?text=RESPECT+DISCORD+BANNER+01"
+      },
+      {
+        title: "بنر ذهبي داكن للسيرفرات",
+        size: "960 × 540",
+        image: "https://placehold.co/960x540/111520/f59e0b?text=RESPECT+GOLD+BANNER+02",
+        downloadUrl: "https://placehold.co/960x540/111520/f59e0b?text=RESPECT+GOLD+BANNER+02"
+      },
+      {
+        title: "بنر ليلي احترافي",
+        size: "960 × 540",
+        image: "https://placehold.co/960x540/0d111a/f43f5e?text=NIGHT+EDITION+BANNER+03",
+        downloadUrl: "https://placehold.co/960x540/0d111a/f43f5e?text=NIGHT+EDITION+BANNER+03"
+      }
+    ];
+
+    /* ===========================
+       نظام الصوت الناعم الاحترافي (Web Audio API)
+       =========================== */
+    const SoundEngine = (() => {
+      let enabled = true;
+      let ctx = null;
+
+      function getContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function playTone(freq = 520, duration = 0.08, type = "sine", volume = 0.05) {
+        if (!enabled) return;
+        const audioCtx = getContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        click: () => playTone(560, 0.075, "sine", 0.045),
+        notify: () => {
+          playTone(620, 0.08, "triangle", 0.045);
+          setTimeout(() => playTone(830, 0.11, "sine", 0.04), 70);
+        },
+        toggle: () => {
+          enabled = !enabled;
+          if (enabled) playTone(660, 0.09, "sine", 0.05);
+          return enabled;
+        },
+        isEnabled: () => enabled
+      };
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      SoundEngine.notify();
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function formatSubs(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M متابع";
+      if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K متابع";
+      return num + " متابع";
+    }
+
+    function renderChannels(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const sorted = [...CHANNELS_DATA]
+        .sort((a, b) => b.subscribers - a.subscribers)
+        .filter(ch =>
+          ch.name.toLowerCase().includes(q) ||
+          ch.category.toLowerCase().includes(q) ||
+          ch.handle.toLowerCase().includes(q)
+        );
+
+      const grid = document.getElementById("channelsGrid");
+      if (!sorted.length) {
+        grid.innerHTML = `<p style="color:var(--muted)">لا توجد قنوات مطابقة لبحثك.</p>`;
+        return;
+      }
+
+      grid.innerHTML = sorted.map((ch, idx) => `
+        <article class="channel-card">
+          <div>
+            <div class="channel-top">
+              <span class="rank-pill">#${idx + 1}</span>
+              <span class="subs-pill">${formatSubs(ch.subscribers)}</span>
+            </div>
+            <h4 class="channel-name">${ch.name}</h4>
+            <div class="channel-handle">${ch.handle}</div>
+          </div>
+          <p class="channel-bio">${ch.bio}</p>
+          <div class="channel-meta">
+            <span>التصنيف: ${ch.category}</span>
+            <span>المنطقة: ${ch.country}</span>
+          </div>
+          <a class="btn-link" href="${ch.url}" target="_blank" rel="noopener noreferrer" onclick="SoundEngine.click()">
+            زيارة القناة
+          </a>
+        </article>
+      `).join("");
+    }
+
+    function renderAnalysis(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = ANALYSIS_DATA.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q)
+      );
+
+      const grid = document.getElementById("analysisGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted)">لا توجد تحليلات مطابقة لبحثك.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <article class="analysis-card">
+          <span class="analysis-tag">${item.tag}</span>
+          <h4>${item.title}</h4>
+          <p>${item.summary}</p>
+          <ul class="analysis-points">
+            ${item.points.map(pt => `<li>${pt}</li>`).join("")}
+          </ul>
+          <div class="analysis-footer">
+            <span>${item.author}</span>
+            <span>${item.date}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderBanners(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = BANNERS_DATA.filter(b => b.title.toLowerCase().includes(q));
+
+      const grid = document.getElementById("bannersGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted)">لا توجد بنرات مطابقة لبحثك.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => `
+        <article class="banner-card">
+          <img class="banner-preview" src="${b.image}" alt="${b.title}" loading="lazy" />
+          <div class="banner-body">
+            <div>
+              <div class="banner-title">${b.title}</div>
+              <small style="color:var(--muted)">الأبعاد: ${b.size}</small>
+            </div>
+            <div class="banner-actions">
+              <a class="action-btn primary" href="${b.downloadUrl}" download target="_blank" rel="noopener noreferrer" onclick="SoundEngine.click()">
+                تحميل البنر
+              </a>
+              <button class="action-btn" type="button" onclick="copyBannerLink('${b.image}')">
+                نسخ الرابط
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function copyBannerLink(url) {
+      navigator.clipboard?.writeText(url).then(() => {
+        showToast("تم نسخ رابط البنر بنجاح");
+      }).catch(() => {
+        showToast("رابط البنر جاهز");
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        SoundEngine.click();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const soundBtn = document.getElementById("soundToggle");
+    soundBtn.addEventListener("click", () => {
+      const isOn = SoundEngine.toggle();
+      soundBtn.textContent = isOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: مكتوم";
+    });
+
+    document.getElementById("channelSearch").addEventListener("input", e => renderChannels(e.target.value));
+    document.getElementById("analysisSearch").addEventListener("input", e => renderAnalysis(e.target.value));
+    document.getElementById("bannerSearch").addEventListener("input", e => renderBanners(e.target.value));
+
+    document.getElementById("channelsCount").textContent = CHANNELS_DATA.length;
+    document.getElementById("analysisCount").textContent = ANALYSIS_DATA.length;
+    document.getElementById("bannersCount").textContent = BANNERS_DATA.length;
+
+    renderChannels();
+    renderAnalysis();
+    renderBanners();
+  </script>
+</body>
+</html>
