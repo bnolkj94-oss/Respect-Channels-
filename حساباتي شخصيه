@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بروفايلي | حساباتي</title>
+  <!-- خط عربي جميل (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- أيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #3b0d07 0%, #140706 55%, #090404 100%);
+      --card-bg: rgba(26, 11, 9, 0.84);
+      --card-border: rgba(251, 146, 60, 0.25);
+      --text-main: #fff7ed;
+      --text-muted: #fdba74;
+      --accent: #f97316;
+      --accent-hot: #ef4444;
+      --accent-glow: #facc15;
+      --item-bg: rgba(18, 7, 6, 0.75);
+      --item-hover: rgba(249, 115, 22, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* هالة ضوئية نارية خلف البطاقة */
+    .ambient-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.28), rgba(249, 115, 22, 0.12), transparent 70%);
+      filter: blur(45px);
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseGlow 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translateX(-50%) scale(0.95); opacity: 0.75; }
+      100% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(239, 68, 68, 0.14);
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* إطار مضيء متحرك حول الصورة */
+    .avatar-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-glow), var(--accent), var(--accent-hot));
+      box-shadow: 0 0 28px rgba(249, 115, 22, 0.55), 0 0 50px rgba(239, 68, 68, 0.3);
+      animation: fireRing 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes fireRing {
+      0% { box-shadow: 0 0 22px rgba(249, 115, 22, 0.45), 0 0 40px rgba(239, 68, 68, 0.25); }
+      100% { box-shadow: 0 0 34px rgba(250, 204, 21, 0.65), 0 0 60px rgba(239, 68, 68, 0.45); }
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #140706;
+    }
+
+    .name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-shadow: 0 0 18px rgba(249, 115, 22, 0.35);
+    }
+
+    .role {
+      font-size: 0.95rem;
+      color: var(--accent-glow);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .info-box {
+      background: var(--item-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+    }
+
+    .info-row i {
+      color: var(--accent);
+      width: 18px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--item-bg);
+      border: 1px solid var(--card-border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .link-card:hover {
+      background: var(--item-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.22);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .link-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(249, 115, 22, 0.22));
+      color: var(--accent-glow);
+      border: 1px solid rgba(251, 146, 60, 0.25);
+    }
+
+    .link-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .link-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .share-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent-hot), var(--accent));
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .share-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ea580c;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <main class="container">
+    <!-- القسم العلوي: الصورة والاسم والنبذة -->
+    <header class="profile-header">
+      <div class="avatar-wrap">
+        <img id="avatar" class="avatar" src="" alt="الصورة الشخصية" />
+      </div>
+      <h1 id="fullName" class="name"></h1>
+      <p id="jobTitle" class="role"></p>
+      <p id="bioText" class="bio"></p>
+    </header>
+
+    <!-- معلومات شخصية سريعة -->
+    <section class="info-box" id="personalInfo"></section>
+
+    <!-- قائمة الحسابات والروابط -->
+    <h2 class="section-title">حساباتي وسيرفراتي</h2>
+    <section class="links-list" id="linksContainer"></section>
+
+    <!-- زر نسخ رابط الصفحة -->
+    <button class="share-btn" id="copyLinkBtn">
+      <i class="fa-solid fa-share-nodes"></i>
+      نسخ رابط الصفحة
+    </button>
+  </main>
+
+  <div class="toast" id="toast">تم نسخ الرابط بنجاح!</div>
+
+  <script>
+    // ==========================================
+    // بياناتك وحساباتك (يمكنك تعديلها بأي وقت)
+    // ==========================================
+    const MY_DATA = {
+      name: "1_ap",
+      role: "أدمن سيرفر • لاعب روبلوكس ودسكورد",
+      bio: "حساباتي الرسمية في دسكورد وروبلوكس، وسيرفر الإدارة اللي أكون متواجد فيه.",
+      // ضع رابط صورتك هنا، أو ضع صورة بجانب الملف واكتب اسمها مثل "profile.jpg"
+      avatar: "https://ui-avatars.com/api/?name=1_ap&background=ea580c&color=fff7ed&size=220",
+
+      // معلومات سريعة (عدّلها أو أضف أسطر جديدة كما تحب)
+      info: [
+        { icon: "fa-brands fa-discord", text: "Discord: @1_ap" },
+        { icon: "fa-solid fa-shield-halved", text: "رتبة الإدارة: أدمن في سيرفر FF11" },
+        { icon: "fa-solid fa-gamepad", text: "المنصات: Discord & Roblox" }
+      ],
+
+      // حساباتك وسيرفرك
+      links: [
+        {
+          title: "Discord",
+          subtitle: "@1_ap • حسابي الرسمي",
+          url: "https://discord.com/@1_ap",
+          icon: "fa-brands fa-discord"
+        },
+        {
+          title: "Roblox",
+          subtitle: "ملفي الشخصي على روبلوكس",
+          url: "https://www.roblox.com/share?code=18a18ef5588ad147b66e11f5f56cffe0&type=Profile&source=ProfileShare&stamp=179407986887",
+          icon: "fa-solid fa-gamepad"
+        },
+        {
+          title: "سيرفر FF11 (أدمن)",
+          subtitle: "انضم إلى سيرفر الدسكورد الذي أعمل به كأدمن",
+          url: "https://discord.gg/ff11",
+          icon: "fa-solid fa-crown"
+        }
+      ]
+    };
+
+    // ==========================================
+    // عرض البيانات تلقائياً في الصفحة
+    // ==========================================
+    document.getElementById("avatar").src = MY_DATA.avatar;
+    document.getElementById("fullName").textContent = MY_DATA.name;
+    document.getElementById("jobTitle").textContent = MY_DATA.role;
+    document.getElementById("bioText").textContent = MY_DATA.bio;
+
+    const infoContainer = document.getElementById("personalInfo");
+    MY_DATA.info.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "info-row";
+      row.innerHTML = `<i class="${item.icon}"></i><span>${item.text}</span>`;
+      infoContainer.appendChild(row);
+    });
+
+    const linksContainer = document.getElementById("linksContainer");
+    MY_DATA.links.forEach(link => {
+      const card = document.createElement("a");
+      card.className = "link-card";
+      card.href = link.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.innerHTML = `
+        <div class="link-left">
+          <div class="link-icon"><i class="${link.icon}"></i></div>
+          <div>
+            <div class="link-title">${link.title}</div>
+            <div class="link-sub">${link.subtitle}</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      `;
+      linksContainer.appendChild(card);
+    });
+
+    // نسخ رابط الصفحة
+    const copyBtn = document.getElementById("copyLinkBtn");
+    const toast = document.getElementById("toast");
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    });
+  </script>
+</body>
+</html>
