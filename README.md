@@ -1,209 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قياس سايبر</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الأمن السيبراني</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
-:root{--bg:#090812;--panel:#151323;--line:#ffffff20;--muted:#aaa6bc;--cyan:#48e8ff;--purple:#a855f7;--pink:#ff4ecb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#572c8840,transparent 40%),radial-gradient(ellipse at 90% 40%,#008ba62b,transparent 35%),var(--bg);color:#f8f7ff;font-family:"IBM Plex Sans Arabic",sans-serif}
-.container{width:min(1000px,calc(100% - 32px));margin:auto}
-header{border-bottom:1px solid var(--line);background:#090812d9;position:sticky;top:0;backdrop-filter:blur(14px)}
-nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:20px;font-weight:700}.logo{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan))}
-nav a{color:var(--muted);text-decoration:none;margin-right:18px}
-.hero{text-align:center;padding:65px 0 35px}.badge{color:#baf8ff;border:1px solid #48e8ff50;border-radius:30px;padding:7px 13px;font-size:13px}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.2;margin:20px 0 10px}.grad{color:transparent;background:linear-gradient(90deg,var(--cyan),#b775ff,var(--pink));background-clip:text}
-p{color:var(--muted);line-height:1.8}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 0 55px}
-.card,.box{background:#151323dc;border:1px solid var(--line);border-radius:18px;padding:22px}
-.card{transition:.2s}.card:hover{transform:translateY(-4px);border-color:#a855f766}.card h2{margin:8px 0}.card p{min-height:54px;font-size:14px}
-button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;padding:12px 16px;color:white;background:linear-gradient(100deg,#8744e6,#398eea);font-weight:600}
-.btn:hover{filter:brightness(1.12)}.btn.alt{background:#ffffff0c;border:1px solid var(--line)}
-.card button{width:100%;margin-top:9px}.hidden{display:none!important}
-.box{max-width:760px;margin:20px auto 70px}.top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
-.track{height:6px;background:#ffffff15;border-radius:9px;margin:18px 0;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
-.q{font-size:20px;line-height:1.7;margin:18px 0}.answers{display:grid;gap:10px}.answer{color:white;text-align:right;padding:13px;border:1px solid var(--line);border-radius:11px;background:#ffffff09}
-.answer:hover:not(:disabled){border-color:var(--cyan)}.answer:disabled{opacity:.8}.good{border-color:#55e5a5!important;background:#55e5a51a!important}.bad{border-color:#ff6688!important;background:#ff66881a!important}
-.feedback{min-height:28px;margin-top:12px;color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
-input{width:100%;padding:13px;border-radius:10px;background:#ffffff09;border:1px solid var(--line);color:white;font:inherit;margin:12px 0}
-.cipher{direction:ltr;text-align:center;font:700 22px monospace;letter-spacing:2px;color:#a2f5ff;background:#080811;padding:18px;border-radius:12px;word-break:break-word}
-.result{text-align:center;padding:20px}.score{font-size:48px;color:var(--cyan);font-weight:bold}
-footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:13px}
-@media(max-width:720px){.levels{grid-template-columns:1fr}.hero{padding-top:48px}nav a{font-size:13px;margin-right:8px}}
+  * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 28px; width: 100%; max-width: 640px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+  h1 { color: #58a6ff; font-size: 1.4em; text-align: center; margin-top: 0; }
+  .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 10px; padding: 14px; font-size: 1em; cursor: pointer; transition: .2s; }
+  button:hover { border-color: #58a6ff; background: #1f2a37; }
+  .hard-btn { border-color: #d29922; }
+  .vhard-btn { border-color: #f85149; }
+  .primary { background: #238636; border-color: #238636; width: 100%; margin-top: 16px; }
+  .primary:hover { background: #2ea043; }
+  .progress { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; margin: 12px 0; }
+  .bar { height: 100%; background: #58a6ff; width: 0%; transition: width .3s; }
+  .meta { display: flex; justify-content: space-between; font-size: .9em; color: #8b949e; }
+  .question { font-size: 1.15em; line-height: 1.8; margin: 18px 0; white-space: pre-wrap; direction: ltr; text-align: left; background: #0d1117; padding: 14px; border-radius: 10px; border: 1px solid #30363d; }
+  .options button { display: block; width: 100%; margin-bottom: 10px; text-align: right; }
+  .options button.correct { background: #238636; border-color: #238636; }
+  .options button.wrong { background: #da3633; border-color: #da3633; }
+  input[type=text] { width: 100%; padding: 12px; font-size: 1.05em; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 10px; direction: ltr; }
+  .feedback { margin-top: 14px; padding: 12px; border-radius: 10px; min-height: 20px; }
+  .ok { background: #12261e; color: #3fb950; }
+  .no { background: #2d1417; color: #f85149; }
+  .hint { color: #8b949e; font-size: .9em; margin-top: 8px; }
+  .result { text-align: center; }
+  .score { font-size: 3em; color: #58a6ff; font-weight: bold; }
 </style>
 </head>
 <body>
-<header><nav class="container">
-  <div class="brand"><span class="logo">⌘</span>قياس سايبر</div>
-  <div><a href="#levels">المستويات</a><a href="#about">عن الموقع</a></div>
-</nav></header>
-
-<main class="container">
-  <div class="hero">
-    <span class="badge">منصة تحديات الأمن الرقمي</span>
-    <h1>اختبر معرفتك<br><span class="grad">وارفع مستوى حمايتك</span></h1>
-    <p>ثلاثة مستويات، اختبارات أمن سيبراني، وألغاز تشفير تفاعلية.</p>
-  </div>
-
-  <section id="levels" class="levels"></section>
-  <section id="game" class="box hidden">
-    <div class="top"><span id="title"></span><span id="count"></span></div>
-    <div class="track"><div id="bar" class="bar"></div></div>
-    <div id="content"></div>
-    <div class="row">
-      <button class="btn alt" onclick="back()">المستويات</button>
-      <button class="btn" id="next" disabled onclick="next()">التالي</button>
-    </div>
-  </section>
-  <section id="about" style="text-align:center;padding-bottom:55px">
-    <h2>تعلّم بالتحدي</h2>
-    <p>التحديات تعليمية ومحلية داخل الصفحة، ولا تستهدف مواقع أو أنظمة حقيقية.</p>
-  </section>
-</main>
-<footer>قياس سايبر — تعلّم، اختبر، وطوّر وعيك الرقمي</footer>
+<div class="card" id="app"></div>
 
 <script>
-const levels=[
- {id:"easy",name:"سهل",icon:"🟢",desc:"أساسيات الحسابات والخصوصية والتصيد."},
- {id:"medium",name:"متوسط",icon:"🟣",desc:"مفاهيم التشفير والشبكات والاستجابة."},
- {id:"hard",name:"صعب جدًا",icon:"🔴",desc:"تحليل أمني متقدم وتحدٍ ختامي."}
-];
+/* ================= بنك أسئلة الاختيار من متعدد ================= */
+const MCQ = {
+  easy: [
+    { q: "ما معنى كلمة Phishing؟", options: ["اختراق الشبكات اللاسلكية", "محاولة خداع المستخدم للحصول على بياناته", "تشفير الملفات", "فحص الثغرات"], answer: 1 },
+    { q: "ما وظيفة جدار الحماية (Firewall)؟", options: ["تسريع الإنترنت", "تصفية حركة المرور وفق قواعد أمنية", "حفظ النسخ الاحتياطية", "تحرير الصور"], answer: 1 },
+    { q: "أي كلمة مرور هي الأقوى؟", options: ["123456", "password", "Tr!9vQ#2mZ", "qwerty"], answer: 2 },
+    { q: "ما هو البرمجيات الخبيثة التي تطلب فدية لفك تشفير الملفات؟", options: ["Ransomware", "Spyware", "Adware", "Worm"], answer: 0 },
+  ],
+  medium: [
+    { q: "ما الفرق بين التشفير المتماثل والتشفير غير المتماثل؟", options: ["لا يوجد فرق", "المتماثل يستخدم مفتاحاً واحداً، وغير المتماثل مفتاحين عام وخاص", "المتماثل أبطأ دائماً", "غير المتماثل لا يستخدم مفاتيح"], answer: 1 },
+    { q: "ما الهجوم الذي يعتمد على إغراق الخادم بطلبات كثيرة؟", options: ["SQL Injection", "XSS", "DDoS", "Brute Force"], answer: 2 },
+    { q: "ما الغرض من استخدام Salt في تخزين كلمات المرور؟", options: ["زيادة حجم الهاش", "منع هجمات القوائم المسبقة الحساب (Rainbow Tables)", "تسريع تسجيل الدخول", "ضغط كلمة المرور"], answer: 1 },
+    { q: "أي منفذ يستخدمه بروتوكول HTTPS افتراضياً؟", options: ["80", "21", "443", "25"], answer: 2 },
+  ],
+  hard: [
+    { q: "ما الذي يميز هجوم Man-in-the-Middle؟", options: ["تعطيل الخادم", "اعتراض الاتصال بين طرفين وتعديله أو قراءته", "حذف السجلات", "تعديل BIOS"], answer: 1 },
+    { q: "ما مزية Perfect Forward Secrecy في TLS؟", options: ["ضغط البيانات", "حماية الجلسات السابقة إذا تم كشف المفتاح الخاص لاحقاً", "تسريع المصادقة", "إلغاء الشهادات"], answer: 1 },
+    { q: "ما الثغرة التي تسمح بتنفيذ أوامر نظام عبر مدخلات غير مفلترة؟", options: ["Command Injection", "Clickjacking", "CSRF", "Session Fixation"], answer: 0 },
+    { q: "في تحليل السجلات، ما الدلالة الأقوى على هجوم Brute Force؟", options: ["عمليات دخول فاشلة متكررة من عنوان IP واحد خلال فترة قصيرة", "تحديث النظام", "زيادة مساحة القرص", "تغيير الخلفية"], answer: 0 },
+  ],
+  vhard: [
+    { q: "لماذا يُعد استخدام مفتاح XOR قصير ومتكرر على بيانات طويلة ضعيفاً أمنياً؟", options: ["لأنه يبطئ العملية", "لأن أنماط التكرار تسمح بالتحليل الإحصائي واستنتاج المفتاح", "لأنه يحتاج إلى إنترنت", "لأنه غير مدعوم"], answer: 1 },
+    { q: "ما الفرق بين Authentication وAuthorization؟", options: ["لا فرق", "الأولى تتحقق من الهوية والثانية تحدد الصلاحيات", "الأولى للشبكات والثانية للتشفير", "الثانية تسبق الأولى دائماً"], answer: 1 },
+    { q: "ما الذي يجعل هجوم Padding Oracle ممكناً؟", options: ["كشف رسائل خطأ مختلفة عن حشو غير صالح في تشفير CBC", "استخدام مفاتيح طويلة", "تعطيل التشفير", "استخدام HTTP"], answer: 0 },
+    { q: "ما الذي يعنيه مبدأ Least Privilege؟", options: ["منح كل مستخدم أعلى الصلاحيات", "منح المستخدم الحد الأدنى من الصلاحيات اللازمة لعمله فقط", "منع الدخول نهائياً", "مشاركة كلمة المرور"], answer: 1 },
+  ],
+};
 
-const baseQuestions=[
-["ما أفضل طريقة لحماية حساب مهم؟",["كلمة مرور فريدة مع مصادقة متعددة العوامل","إعادة استخدام كلمة المرور","مشاركة كلمة المرور","تعطيل قفل الشاشة"],0],
-["وصلتك رسالة تطلب كلمة المرور عبر رابط. ماذا تفعل؟",["أدخلها بسرعة","أتحقق من الجهة عبر قناة رسمية","أرسلها للمرسل","أعيد توجيه الرسالة"],1],
-["ما فائدة تحديث النظام؟",["إصلاح أخطاء وثغرات وتحسينات","زيادة الإعلانات","إيقاف النسخ الاحتياطي","حذف الحساب"],0],
-["ما التصرف الآمن مع مرفق غير متوقع؟",["فتحه فورًا","التحقق من المرسل قبل فتحه","إرساله للجميع","تعطيل الحماية"],1],
-["ما المقصود بالمصادقة متعددة العوامل؟",["أكثر من خطوة للتحقق من الهوية","تسجيل الدخول مرتين بكلمة السر نفسها","تغيير اسم الحساب","تثبيت تطبيقين"],0],
-["ما خطر إعادة استخدام كلمة المرور؟",["تسرب حساب قد يعرّض حسابات أخرى للخطر","إبطاء الشاشة","منع التحديثات","لا خطر"],0],
-["ما فائدة النسخ الاحتياطي؟",["استعادة البيانات عند فقدها أو تعطلها","إلغاء كلمة المرور","إيقاف الإنترنت","تغيير البريد"],0],
-["ما التصرف الأنسب عند وصول رمز تحقق لم تطلبه؟",["مشاركته مع المتصل","عدم مشاركته ومراجعة أمان الحساب","نشره","إرساله بالبريد"],1],
-["هل HTTPS يثبت أن الموقع موثوق بالكامل؟",["نعم دائمًا","لا؛ يشير إلى اتصال مشفر ولا يضمن صدق الموقع","نعم إذا كان مجانيًا","لا علاقة له بالاتصال"],1],
-["ما فائدة قفل الشاشة؟",["تقليل الوصول غير المصرح به للجهاز","زيادة سرعة الشبكة","حذف الملفات","تقوية الإشارة"],0],
-["ما التصرف الأفضل على جهاز عام؟",["حفظ كلمة المرور","تسجيل الخروج وعدم حفظ بيانات الدخول","ترك الحساب مفتوحًا","تعطيل القفل"],1],
-["ماذا يعني مبدأ أقل صلاحية؟",["منح الصلاحيات اللازمة فقط","منح الجميع صلاحية المدير","منع كل الموظفين","استخدام كلمة مرور واحدة"],0],
-["ما المقصود بالتصيد؟",["خداع المستخدم للحصول على معلومات أو دفعه لتصرف غير آمن","نسخ الملفات احتياطيًا","تحديث النظام","قفل الشاشة"],0],
-["أي مصدر أفضل لتنزيل تطبيق؟",["متجر رسمي أو موقع المطور الرسمي","رابط مجهول","نافذة منبثقة","ملف من مرسل مجهول"],0],
-["ما وظيفة التجزئة المشفرة؟",["إنتاج بصمة للتحقق من سلامة البيانات","استعادة النص الأصلي دائمًا","إخفاء عنوان الموقع","تسريع الإنترنت"],0],
-["ما الفرق بين التشفير والتجزئة؟",["التشفير قابل للفك بمفتاح والتجزئة أحادية الاتجاه عادة","لا فرق","التجزئة تحتاج متصفحًا","التشفير بلا مفاتيح"],0],
-["لماذا يستخدم الملح عند تخزين كلمات المرور؟",["تقليل فاعلية جداول التجزئة الجاهزة","جعل كلمة المرور أقصر","فك التشفير","إرسالها بالبريد"],0],
-["ما فائدة تقسيم الشبكة؟",["تقليل نطاق الوصول بين أجزاء الشبكة","مضاعفة سرعة كل جهاز","إلغاء المصادقة","تشفير الملفات تلقائيًا"],0],
-["ما وظيفة نظام كشف التسلل؟",["رصد أنماط نشاط مريبة","ضمان عدم وقوع أي حادث","إنشاء كلمات مرور","إدارة الرواتب"],0],
-["ما الغرض من إدارة التصحيحات؟",["تطبيق إصلاحات وتقليل التعرض للمشكلات المعروفة","إضافة حسابات مجهولة","تعطيل السجلات","تغيير أسماء الملفات"],0],
-["ما فائدة التوقيع الرقمي؟",["التحقق من المصدر وسلامة البيانات","إخفاء البيانات عن المرسل","ضغط الملفات","إلغاء المفاتيح"],0],
-["ما المقصود بسطح الهجوم؟",["المواضع والواجهات التي قد تتعرض لمحاولة وصول أو إساءة استخدام","سرعة الإنترنت","قائمة الموظفين","حجم الشاشة"],0],
-["لماذا تُراجع سجلات الدخول؟",["رصد نشاط غير معتاد والتحقيق في الأحداث","تغيير تصميم الموقع","توليد كلمات مرور","إيقاف النسخ الاحتياطي"],0],
-["ما الغرض من الاستجابة للحوادث؟",["الاكتشاف والاحتواء والتعافي والتعلم","تجاهل التنبيهات","حذف السجلات","إيقاف التحديثات"],0],
-["لماذا تُختبر النسخ الاحتياطية؟",["للتأكد من إمكانية استعادة البيانات","لحذف البيانات","لزيادة التخزين","لإلغاء التشفير"],0]
-];
+/* ================= أدوات التشفير ================= */
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const rand = (n) => Math.floor(Math.random() * n);
+const pick = (arr) => arr[rand(arr.length)];
 
-const phrases=[
-"SECURITY STARTS WITH YOU","TRUST BUT VERIFY","UPDATE YOUR SYSTEM","PROTECT EVERY ACCOUNT","THINK BEFORE CLICKING",
-"KEEP SECRETS PRIVATE","VERIFY THE SENDER","BACKUP YOUR DATA","USE UNIQUE PASSWORDS","REPORT SUSPICIOUS ACTIVITY",
-"CHECK EVERY LINK","LOCK YOUR DEVICE","SECURE BY DESIGN","LIMIT ACCESS RIGHTS","REVIEW YOUR SETTINGS",
-"DEFENSE IN DEPTH","VERIFY THEN PROCEED","KNOW YOUR DIGITAL RISK","PATCHES MATTER","SAFETY IS A HABIT",
-"IDENTITY NEEDS PROOF","KEEP YOUR KEYS SAFE","PREPARE FOR INCIDENTS","LEARN AND IMPROVE","SECURITY REQUIRES PRACTICE"
-];
-const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-let selectedLevel,selectedMode,items,index,score,locked;
+function caesar(text, shift) {
+  return text.replace(/[A-Z]/g, c => ALPHA[(ALPHA.indexOf(c) + shift + 26) % 26]);
+}
+function vigenere(text, key, decrypt = false) {
+  let k = 0;
+  return text.replace(/[A-Z]/g, c => {
+    const s = ALPHA.indexOf(key[k++ % key.length]) * (decrypt ? -1 : 1);
+    return ALPHA[(ALPHA.indexOf(c) + s + 26) % 26];
+  });
+}
+function xorHex(text, key) {
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    out += (text.charCodeAt(i) ^ key.charCodeAt(i % key.length)).toString(16).padStart(2, "0");
+  }
+  return out;
+}
+const randomKey = (len) => Array.from({ length: len }, () => ALPHA[rand(26)]).join("");
 
-function shiftText(text,n){
- return text.replace(/[A-Z]/g,c=>alphabet[(alphabet.indexOf(c)+n)%26]);
+/* ================= مولّد تحديات التشفير حسب المستوى ================= */
+const WORDS = {
+  easy:  ["HACK", "CYBER", "SHIELD", "LOGIN", "CODE", "VIRUS", "CLOUD", "ALERT"],
+  medium:["PHISHING", "MALWARE", "FIREWALL", "ENCRYPT", "BOTNET"],
+  hard:  ["RANSOMWARE", "BACKDOOR", "KEYLOGGER", "HASHING", "SANDBOX"],
+  vhard: ["VULNERABILITY", "AUTHENTICATION", "SOCIALENGINEERING", "PRIVILEGEESCALATION"],
+};
+
+function makeCipherChallenge(level) {
+  const word = pick(WORDS[level]);
+  let cipher, answer, type, hint;
+
+  if (level === "easy") {
+    const t = rand(3);
+    if (t === 0) { const s = 1 + rand(5); type = "قيصر"; cipher = caesar(word, s); answer = word; hint = `الإزاحة ${s} إلى الأمام`; }
+    else if (t === 1) { type = "عكس النص"; cipher = word.split("").reverse().join(""); answer = word; hint = "اقرأ النص من النهاية"; }
+    else { type = "Base64"; cipher = btoa(word); answer = word; hint = "ترميز Base64"; }
+  }
+  else if (level === "medium") {
+    const t = rand(3);
+    if (t === 0) { const s = 3 + rand(8); type = "قيصر"; cipher = caesar(word, s); answer = word; hint = `إزاحة بين 3 و10`; }
+    else if (t === 1) { const k = randomKey(3); type = "فيجنير"; cipher = vigenere(word, k); answer = word; hint = `المفتاح من 3 أحرف`; }
+    else { type = "Base64"; cipher = btoa(word); answer = word; hint = "ترميز Base64"; }
+  }
+  else if (level === "hard") {
+    const t = rand(3);
+    if (t === 0) { const k = randomKey(5); type = "فيجنير"; cipher = vigenere(word, k); answer = word; hint = "المفتاح من 5 أحرف"; }
+    else if (t === 1) { const k = String.fromCharCode(65 + rand(26)); type = "XOR (بايت واحد)"; cipher = xorHex(word, k); answer = word; hint = "الترميز سداسي عشري، المفتاح حرف واحد"; }
+    else { type = "Base64 فوق عكس النص"; cipher = btoa(word.split("").reverse().join("")); answer = word; hint = "فك Base64 ثم اعكس النص"; }
+  }
+  else { // vhard: متعدد المراحل
+    const t = rand(2);
+    const phrase = word;
+    if (t === 0) {
+      const k = randomKey(6);
+      type = "فيجنير ثم Base64 (مرحلتان)";
+      cipher = btoa(vigenere(phrase, k));
+      answer = phrase;
+      hint = "فك Base64 أولاً، ثم استخدم مفتاح فيجنير المكوّن من 6 أحرف (غير معلوم) - حاول تحليل النص";
+    } else {
+      const k = randomKey(4);
+      const shift = 2 + rand(20);
+      type = "قيصر ثم XOR (مرحلتان)";
+      cipher = xorHex(caesar(phrase, shift), k);
+      answer = phrase;
+      hint = `الترميز سداسي عشري. المفتاح من 4 أحرف، وقيمة الإزاحة من 2 إلى 21`;
+    }
+  }
+  return { type, cipher, answer, hint };
 }
-function makeQuestions(level){
- return baseQuestions.map((q,i)=>{
-   let options=q[1].slice(),correct=q[2];
-   if(level==="medium"&&i%2){options=[options[1],options[0],options[3],options[2]];correct=1-correct;}
-   if(level==="hard"&&i%3===0){options=[options[2],options[3],options[0],options[1]];correct=(correct+2)%4;}
-   return {q:q[0],options,correct};
- });
+
+/* ================= الحالة وواجهة الاختبار ================= */
+const LEVEL_NAMES = { easy: "سهل", medium: "متوسط", hard: "صعب", vhard: "صعب جداً" };
+let state = {};
+
+function startQuiz(level) {
+  const pool = [...MCQ[level]].sort(() => Math.random() - 0.5).slice(0, 25);
+  const ciphers = Array.from({ length: 25 }, () => makeCipherChallenge(level));
+  state = { level, mcq: pool, ciphers, index: 0, score: 0, total: pool.length + ciphers.length };
+  renderQuestion();
 }
-function makeCiphers(level){
- const shift=level==="easy"?3:level==="medium"?7:11;
- return phrases.map((phrase,i)=>{
-   let encrypted=shiftText(phrase,shift);
-   if(level==="hard"&&i%2===1) encrypted=encrypted.split("").reverse().join("");
-   return {encrypted,answer:phrase,shift,reverse:level==="hard"&&i%2===1};
- });
+
+function renderQuestion() {
+  const app = document.getElementById("app");
+  const { index, total, level, mcq, ciphers, score } = state;
+  const pct = Math.round((index / total) * 100);
+  const isMcq = index < mcq.length;
+
+  let body = "";
+  if (isMcq) {
+    const q = mcq[index];
+    body = `
+      <div class="question">${q.q}</div>
+      <div class="options">
+        ${q.options.map((o, i) => `<button onclick="answerMcq(${i})">${o}</button>`).join("")}
+      </div>
+      <div class="feedback" id="fb"></div>`;
+  } else {
+    const c = ciphers[index - mcq.length];
+    body = `
+      <p style="color:#8b949e">نوع التشفير: ${c.type}</p>
+      <div class="question">${c.cipher}</div>
+      <input type="text" id="ans" placeholder="اكتب النص الأصلي بالإنجليزية" autocomplete="off"
+             onkeydown="if(event.key==='Enter') answerCipher()">
+      <button class="primary" onclick="answerCipher()">تحقق</button>
+      <div class="hint">تلميح: ${c.hint}</div>
+      <div class="feedback" id="fb"></div>`;
+  }
+
+  app.innerHTML = `
+    <h1>المستوى: ${LEVEL_NAMES[level]}</h1>
+    <div class="meta"><span>السؤال ${index + 1} من ${total}</span><span>النتيجة: ${score}</span></div>
+    <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+    <p style="color:#8b949e">${isMcq ? "اختيار من متعدد" : "تحدي تشفير"}</p>
+    ${body}
+    <button class="primary" id="nextBtn" style="display:none" onclick="nextQuestion()">التالي</button>`;
 }
-function renderLevels(){
- document.getElementById("levels").innerHTML=levels.map(l=>`
- <article class="card">
-   <div style="font-size:28px">${l.icon}</div><h2>${l.name}</h2><p>${l.desc}</p>
-   <button class="btn" onclick="start('${l.id}','quiz')">25 سؤال اختيار</button>
-   <button class="btn alt" onclick="start('${l.id}','cipher')">25 تحدي تشفير</button>
- </article>`).join("");
+
+function answerMcq(choice) {
+  const q = state.mcq[state.index];
+  const buttons = document.querySelectorAll(".options button");
+  buttons.forEach(b => b.disabled = true);
+  buttons[q.answer].classList.add("correct");
+  const fb = document.getElementById("fb");
+  if (choice === q.answer) {
+    state.score++;
+    fb.className = "feedback ok"; fb.textContent = "إجابة صحيحة ✔";
+  } else {
+    buttons[choice].classList.add("wrong");
+    fb.className = "feedback no"; fb.textContent = "إجابة خاطئة ✘";
+  }
+  document.getElementById("nextBtn").style.display = "block";
 }
-function start(level,mode){
- selectedLevel=level;selectedMode=mode;index=0;score=0;locked=false;
- items=mode==="quiz"?makeQuestions(level):makeCiphers(level);
- document.getElementById("levels").classList.add("hidden");
- document.getElementById("about").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- document.getElementById("title").textContent=
-   levels.find(x=>x.id===level).name+" — "+(mode==="quiz"?"اختبار اختيار":"تحدي تشفير");
- show();
- document.getElementById("game").scrollIntoView({behavior:"smooth"});
+
+function answerCipher() {
+  const input = document.getElementById("ans");
+  if (input.disabled) return;
+  const c = state.ciphers[state.index - state.mcq.length];
+  const guess = input.value.trim().toUpperCase();
+  const fb = document.getElementById("fb");
+  input.disabled = true;
+  if (guess === c.answer) {
+    state.score++;
+    fb.className = "feedback ok"; fb.textContent = "صحيح ✔";
+  } else {
+    fb.className = "feedback no"; fb.textContent = `خطأ ✘ الإجابة الصحيحة: ${c.answer}`;
+  }
+  document.getElementById("nextBtn").style.display = "block";
 }
-function show(){
- locked=false;document.getElementById("next").disabled=true;
- document.getElementById("count").textContent=`${index+1} من 25`;
- document.getElementById("bar").style.width=`${index/25*100}%`;
- const content=document.getElementById("content");
- if(selectedMode==="quiz"){
-   const item=items[index];
-   content.innerHTML=`<div class="q">${item.q}</div><div class="answers">
-   ${item.options.map((o,i)=>`<button class="answer" onclick="choose(${i})">${o}</button>`).join("")}
-   </div><div class="feedback" id="feedback"></div>`;
- }else{
-   const c=items[index];
-   let hint=`فك تشفير قيصر؛ مقدار الإزاحة ${c.shift} أحرف.`;
-   if(c.reverse)hint+=" النص معكوس أيضًا.";
-   content.innerHTML=`<p>${hint}</p><div class="cipher">${c.encrypted}</div>
-   <input id="cipherAnswer" placeholder="اكتب الحل باللغة الإنجليزية" autocomplete="off">
-   <button class="btn" onclick="checkCipher()">تحقق من الحل</button>
-   <div class="feedback" id="feedback"></div>`;
- }
+
+function nextQuestion() {
+  state.index++;
+  if (state.index >= state.total) return showResult();
+  renderQuestion();
 }
-function choose(n){
- if(locked)return;locked=true;
- const item=items[index],buttons=document.querySelectorAll(".answer");
- buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("good");});
- const f=document.getElementById("feedback");
- if(n===item.correct){score++;f.textContent="إجابة صحيحة.";f.style.color="#66eab0";}
- else{buttons[n].classList.add("bad");f.textContent="إجابة غير صحيحة. راجع الإجابة المظللة.";}
- document.getElementById("next").disabled=false;
+
+function showResult() {
+  const { score, total, level } = state;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById("app").innerHTML = `
+    <div class="result">
+      <h1>انتهى الاختبار</h1>
+      <p>المستوى: ${LEVEL_NAMES[level]}</p>
+      <div class="score">${score} / ${total}</div>
+      <p>النسبة: ${pct}%</p>
+      <button class="primary" onclick="showMenu()">اختيار مستوى آخر</button>
+    </div>`;
 }
-function checkCipher(){
- if(locked)return;
- const answer=document.getElementById("cipherAnswer").value.trim().toUpperCase().replace(/\s+/g," ");
- const f=document.getElementById("feedback");
- if(answer===items[index].answer){
-   locked=true;score++;f.textContent="صحيح، تم فك التشفير.";f.style.color="#66eab0";
-   document.getElementById("next").disabled=false;
- }else{f.textContent="الإجابة غير صحيحة، جرّب مرة أخرى.";}
+
+function showMenu() {
+  document.getElementById("app").innerHTML = `
+    <h1>اختبار الأمن السيبراني</h1>
+    <p style="text-align:center;color:#8b949e">اختر المستوى للبدء</p>
+    <div class="levels">
+      <button onclick="startQuiz('easy')">سهل</button>
+      <button onclick="startQuiz('medium')">متوسط</button>
+      <button class="hard-btn" onclick="startQuiz('hard')">صعب</button>
+      <button class="vhard-btn" onclick="startQuiz('vhard')">صعب جداً</button>
+    </div>`;
 }
-function next(){
- if(!locked)return;
- index++;
- if(index<25){show();return;}
- document.getElementById("bar").style.width="100%";
- document.getElementById("count").textContent="اكتمل التحدي";
- document.getElementById("content").innerHTML=`<div class="result">
-   <div class="score">${score} / 25</div><h2>انتهى التحدي</h2>
-   <p>نتيجتك: ${Math.round(score/25*100)}٪</p>
-   <button class="btn" onclick="back()">العودة للمستويات</button>
- </div>`;
- document.getElementById("next").disabled=true;
-}
-function back(){
- document.getElementById("game").classList.add("hidden");
- document.getElementById("levels").classList.remove("hidden");
- document.getElementById("about").classList.remove("hidden");
- document.getElementById("levels").scrollIntoView({behavior:"smooth"});
-}
-renderLevels();
+
+showMenu();
 </script>
 </body>
 </html>
