@@ -19,24 +19,7 @@
 <div id="resultScreen" class="quiz-screen" style="display:none;">
   <div class="quiz-card glass" id="resultBox"></div>
 </div>
-.quiz-screen { position: fixed; inset: 0; background: rgba(6,9,19,.96); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
-.quiz-card { width: 100%; max-width: 720px; padding: 32px; border-radius: 22px; }
-.quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-family: 'Fira Code', monospace; color: #94a3b8; }
-.progress { height: 8px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; margin-bottom: 24px; }
-.progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon), var(--emerald)); box-shadow: 0 0 12px var(--neon); transition: width .4s; }
-.quiz-card h3 { font-size: 1.25rem; line-height: 1.8; margin-bottom: 20px; }
-.opt { display: block; width: 100%; text-align: right; padding: 14px 18px; margin-bottom: 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); color: #e2e8f0; font-family: inherit; font-size: 1rem; cursor: pointer; transition: .25s; }
-.opt:hover { border-color: var(--neon); }
-.opt.correct { border-color: var(--emerald); background: rgba(16,185,129,.15); }
-.opt.wrong { border-color: #ef4444; background: rgba(239,68,68,.12); }
-.cipher-input { width: 100%; padding: 16px; border-radius: 12px; background: #030610; color: var(--neon); border: 1px solid var(--neon); font-family: 'Fira Code', monospace; font-size: 1.1rem; direction: ltr; text-align: center; }
-.feedback { margin-top: 18px; padding: 16px; border-radius: 12px; line-height: 1.8; border-right: 4px solid var(--neon); background: rgba(0,240,255,.06); }
-.quiz-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
-.btn-main { padding: 12px 28px; border-radius: 12px; border: none; font-family: inherit; font-weight: 700; color: var(--bg); background: linear-gradient(135deg, var(--neon), var(--emerald)); cursor: pointer; }
-.btn-main:disabled { opacity: .4; cursor: not-allowed; }
-.btn-ghost { padding: 12px 22px; border-radius: 12px; border: 1px solid var(--gold); color: var(--gold); background: transparent; font-family: inherit; cursor: pointer; }
-.timer { color: var(--gold); }
- const ALL_QUESTIONS = [
+const ALL_QUESTIONS = [
   ...(typeof QUESTIONS_EASY !== 'undefined' ? QUESTIONS_EASY : []),
   ...(typeof QUESTIONS_EASY_BATCH2 !== 'undefined' ? QUESTIONS_EASY_BATCH2 : []),
   ...(typeof QUESTIONS_EASY_BATCH3 !== 'undefined' ? QUESTIONS_EASY_BATCH3 : []),
@@ -208,7 +191,8 @@ const QUESTIONS_MEDIUM_BATCH2 = [
   { id: "M17", level: "medium", category: "تشفير قيصر", type: "cipher", q: "فك تشفير قيصر بإزاحة 7 للخلف: WOPZO", answer: "PHISH", hint: "الحرف W يعود إلى P عند الرجوع 7 خطوات.", explanation: "الكلمة هي PHISH، وهي مصطلح يعني محاولة الاحتيال عبر الرسائل المزيفة." },
   { id: "M18", level: "medium", category: "الست عشري والثنائي", type: "cipher", q: "فك الترميز الست عشري (Hex): 4E45545741524B", answer: "NETWORK", hint: "كل زوج من الأرقام يمثل حرفاً في جدول ASCII.", explanation: "القيم تمثل الكلمة NETWORK، والترميز Hex وحده لا يُعد حماية للبيانات." },
   { id: "M19", level: "medium", category: "الست عشري والثنائي", type: "cipher", q: "فك الترميز الثنائي (Binary): 01010000 01001000 01001001 01010011 01001000", answer: "PHISH", hint: "كل مجموعة من 8 بتات تمثل حرفاً واحداً.", explanation: "المجموعات تمثل الأحرف P وH وI وS وH، وتكرار الترميز الثنائي لا يحمي المحتوى." },
-  { id: "M20", level: "medium", category: "الست عشري والثنائي", type: "cipher", q: "فك الترميز الست عشري (Hex): 4241434B444F4F52", answer: "BACKDOOR", hint: "الكلمة تصف مدخلاً خفياً يتجاوز إجراءات الحماية المعتادة.", explanation: "القيم تمثل الكلمة BACKDOOR، والباب الخلفي ثغرة مت
+  { id: "M20", level: "medium", category: "الست عشري والثنائي", type: "cipher", q: "فك الترميز الست عشري (Hex): 4241434B444F4F52", answer: "BACKDOOR", hint: "الكلمة تصف مدخلاً خفياً يتجاوز إجراءات الحماية المعتادة.", explanation: "القيم تمثل الكلمة BACKDOOR، والباب الخلفي ثغرة متعمدة أو مخفية تمنح وصولاً غير مصرح به." }
+];
 const QUESTIONS_MEDIUM_BATCH3 = [
   { id: "M21", level: "medium", category: "الهندسة الاجتماعية", type: "mcq", q: "يتصل شخص مدعياً أنه محقق من جهة حكومية، ويختلق قصة لطلب بيانات موظفين محددين. ما اسم هذا الأسلوب؟", options: ["انتحال الذريعة (Pretexting)", "حقن SQL", "تسميم DNS", "هجوم القوة الغاشمة"], answer: 0, explanation: "انتحال الذريعة يقوم على اختلاق سيناريو موثوق لاستدراج المعلومات، ويُواجه بالتحقق من الهوية عبر قنوات رسمية." },
   { id: "M22", level: "medium", category: "خصوصية المتصفح والشبكات الافتراضية", type: "mcq", q: "ما الذي يعنيه ظهور القفل وبروتوكول HTTPS في شريط المتصفح؟", options: ["الموقع موثوق وآمن من الاحتيال بالتأكيد", "الاتصال بين المتصفح والخادم مشفّر، لكن لا يضمن نزاهة الموقع نفسه", "الجهاز خالٍ من البرمجيات الخبيثة", "الموقع مملوك لشركة كبرى"], answer: 1, explanation: "HTTPS يحمي قناة الاتصال من التنصت، لكن المواقع الاحتيالية يمكن أن تملك شهادة HTTPS أيضاً." },
@@ -231,7 +215,8 @@ const QUESTIONS_MEDIUM_BATCH4 = [
   { id: "M37", level: "medium", category: "أمن المدفوعات", type: "mcq", q: "اتصل بك شخص يدّعي أنه من البنك ويطلب رمز التحقق لمرة واحدة (OTP) لإلغاء عملية وهمية. ماذا تفعل؟", options: ["أعطيه الرمز لإيقاف العملية", "أنهي المكالمة وأتواصل مع البنك عبر الرقم الرسمي المطبوع على البطاقة", "أرسل الرمز في رسالة نصية", "أشاركه مع الشخص حتى يتحقق من الحساب"], answer: 1, explanation: "رمز OTP يعمل كمفتاح تأكيد، ولا يطلبه أي موظف بنك أبداً، والتحقق عبر قناة رسمية هو الحل الآمن." },
   { id: "M38", level: "medium", category: "خصوصية المتصفح والشبكات الافتراضية", type: "mcq", q: "ما الذي يفعله وضع التصفح الخاص (Private/Incognito) في المتصفح؟", options: ["يخفي نشاطك عن مزود الإنترنت وصاحب الموقع", "يمنع تسجيل السجل والكوكيز محلياً على الجهاز فقط", "يحمي الجهاز من الفيروسات", "يشفّر كل الملفات المحفوظة"], answer: 1, explanation: "الوضع الخاص يمنع حفظ السجل والكوكيز محلياً، لكنه لا يخفي نشاطك عن مزود الإنترنت أو المواقع التي تزورها." },
   { id: "M39", level: "medium", category: "الهندسة الاجتماعية", type: "mcq", q: "رسالة تقول: «سيُغلق حسابك خلال ساعة ما لم تؤكد بياناتك فوراً». ما الأسلوب المستخدم؟", options: ["الإلحاح والضغط الزمني", "التشفير المتماثل", "تحليل الحزم", "تحديث البرمجيات"], answer: 0, explanation: "الإلحاح والتهديد بالعواقب يدفعان الضحية لاتخاذ قرار متسرع دون تفكير، وهذه علامة تحذير واضحة." },
-  { id: "M40", level: "medium", category: "خصوصية المتصفح والشبكات الافتراضية", type: "mcq", q: "عند الاتصال بشبكة Wi-Fi عامة في مقهى، ما أفضل إجراء لحماية بياناتك؟", options: ["الاتصال مباشرة وإدخال كلمات المرور", "استخدام شبكة افتراضية موثوقة أو بيانات الهاتف الم
+  { id: "M40", level: "medium", category: "خصوصية المتصفح والشبكات الافتراضية", type: "mcq", q: "عند الاتصال بشبكة Wi-Fi عامة في مقهى، ما أفضل إجراء لحماية بياناتك؟", options: ["الاتصال مباشرة وإدخال كلمات المرور", "استخدام شبكة افتراضية موثوقة أو بيانات الهاتف المحمولة للمعاملات الحساسة", "مشاركة الشبكة مع الآخرين", "تعطيل التحديثات لتسريع الاتصال"], answer: 1, explanation: "الشبكات العامة قد تسمح بالتنصت أو هجمات الوسيط، والتشفير عبر VPN أو بيانات الهاتف يقلل هذا الخطر بشكل كبير." }
+];
 const QUESTIONS_MEDIUM_BATCH5 = [
   { id: "M41", level: "medium", category: "أمن المدفوعات", type: "mcq", q: "أي ممارسة تعد خطأً أمنياً عند حفظ بيانات الدفع في موقع إلكتروني؟", options: ["استخدام بوابة دفع معتمدة تدعم PCI DSS", "تخزين رمز التحقق CVV مع رقم البطاقة", "تفعيل التنبيهات الفورية للمعاملات", "تشفير قاعدة البيانات"], answer: 1, explanation: "معايير PCI DSS تمنع تخزين رمز CVV بعد التفويض، لأن تسريبه مع رقم البطاقة يسهل الاحتيال." },
   { id: "M42", level: "medium", category: "الهندسة الاجتماعية", type: "mcq", q: "شخص يعرض عليك مساعدة تقنية مجانية مقابل أن تكشف كلمة المرور له. ما اسم هذا الأسلوب؟", options: ["المقايضة (Quid Pro Quo)", "الاستنساخ (Cloning)", "حجب الخدمة (DoS)", "التنصت (Sniffing)"], answer: 0, explanation: "أسلوب المقايضة يقدم منفعة وهمية مقابل معلومة حساسة، ولذلك لا تُقدَّم كلمات المرور لأي جهة مهما كان عرضها." },
@@ -419,7 +404,11 @@ const SECURITY_CHECKLISTS = [
 const RECOMMENDED_TOOLS = [
   { name: "Bitwarden", category: "إدارة كلمات المرور", note: "مدير مفتوح المصدر يدعم المزامنة المشفرة." },
   { name: "Have I Been Pwned", category: "فحص التسريبات", note: "يتيح معرفة إن كان بريدك قد ظهر في تسريبات معروفة." },
-  { name: "Signal", category: "المراسلة الآمنة", note: "تشفير من طرف إلى طرف مع حد
+  { name: "Signal", category: "المراسلة الآمنة", note: "تشفير من طرف إلى طرف مع حد أدنى من البيانات المجمعة." },
+  { name: "CyberChef", category: "تحليل الترميز والتشفير", note: "أداة تعليمية قوية لفك وتحويل الترميزات المتعددة." },
+  { name: "Wireshark", category: "تحليل الشبكات", note: "لالتقاط حركة الشبكة وفحصها، ويُستخدم بمسؤولية وفي بيئات مصرح بها فقط." },
+  { name: "Cryptomator", category: "تشفير الملفات السحابية", note: "يشفر الملفات قبل رفعها إلى خدمات التخزين السحابي." }
+];
 <!-- ===== أنماط الأدوات الإضافية ===== -->
 <style>
   .tools-section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
@@ -954,25 +943,3 @@ const RECOMMENDED_TOOLS = [
     window.addEventListener('load', validateQuestionBank);
   }
 </script>
-<div id="quizScreen" class="quiz-screen" style="display:none;">
-  <div class="quiz-card glass">
-    <div class="quiz-top">
-      <span id="qCounter">1 / 50</span>
-      <span id="qCategory" class="cat-level lvl-easy"></span>
-      <span id="qTimer" class="timer" style="display:none;">00:00</span>
-    </div>
-    <div class="progress"><span id="qProgress"></span></div>
-    <h3 id="qText"></h3>
-    <div id="qBody"></div>
-    <div id="qFeedback" class="feedback" style="display:none;"></div>
-    <div class="quiz-actions">
-      <button id="qHint" class="btn-ghost" style="display:none;">تلميح</button>
-      <button id="qNext" class="btn-main" disabled>التالي</button>
-    </div>
-  </div>
-</div>
-
-<div id="resultScreen" class="quiz-screen" style="display:none;">
-  <div class="quiz-card glass" id="resultBox"></div>
-</div>
-
