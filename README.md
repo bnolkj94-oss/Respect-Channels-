@@ -5,24 +5,17 @@ function showHome(scrollTo) {
       <div class="orb orb2"></div>
       <div class="orb orb3"></div>
       <span class="badge glow-badge">منصة تدريب عملية في الأمن السيبراني</span>
-      <h1 class="gold-title">اكتشف مستواك في الأمن السيبراني</h1>
+      <h1 class="gold-title">مقياس سايبر</h1>
+      <h2 class="sub-title">قيّم مستواك في الأمن السيبراني</h2>
       <p class="hero-text">أسئلة اختيار من متعدد وتحديات تشفير متدرجة الصعوبة، تنتهي بتقرير يوضح نقاط قوتك وما تحتاج إلى تطويره.</p>
       <div class="hero-actions">
-        <button class="btn-main lux-btn" onclick="showHome('test')">ابدأ الاختبار الآن</button>
-        <button class="btn-ghost" onclick="showHome('features')">استكشف المحتوى</button>
+        <button class="btn-main lux-btn" onclick="showHome('test')">ابدأ الاختبار</button>
+        <button class="btn-ghost" onclick="showHome('features')">ماذا ستتعلم؟</button>
       </div>
       <div class="stats lux-stats">
         <div><b>4</b><span>مستويات</span></div>
         <div><b>200</b><span>سؤال اختيار</span></div>
         <div><b>100</b><span>تحدي تشفير</span></div>
-      </div>
-      <div class="shield-wrap">
-        <div class="shield lux-shield">
-          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="1.6">
-            <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/>
-            <path d="M9 12l2 2 4-4" stroke="#58d6ff"/>
-          </svg>
-        </div>
       </div>
     </section>
 
