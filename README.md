@@ -12,6 +12,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2542 0,var(--bg) 60%) fixed,var(--bg);color:var(--tx);font-family:'Tajawal',Tahoma,'Segoe UI',sans-serif;min-height:100vh}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{padding:10px 14px;border-bottom:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:20px;font-weight:800}
 .wrap{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
 .btn{background:linear-gradient(180deg,var(--gold),var(--amb));color:#1a1204;font-weight:800;padding:12px 26px;border-radius:12px;font-size:17px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -76,6 +77,7 @@ h2{font-size:28px;margin:6px 0 4px;color:var(--gold);text-align:center}
 </style>
 </head>
 <body>
+<div class="top">سين جيم</div>
 <div class="wrap" id="app"></div>
 <script>
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
