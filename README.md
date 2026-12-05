@@ -12,7 +12,6 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2542 0,var(--bg) 60%) fixed,var(--bg);color:var(--tx);font-family:'Tajawal',Tahoma,'Segoe UI',sans-serif;min-height:100vh}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--gold);background:var(--card)}.top b{color:var(--gold);font-size:20px;font-weight:800}.top span{color:var(--mut);font-size:13px}
 .wrap{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
 .btn{background:linear-gradient(180deg,var(--gold),var(--amb));color:#1a1204;font-weight:800;padding:12px 26px;border-radius:12px;font-size:17px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -77,7 +76,6 @@ h2{font-size:28px;margin:6px 0 4px;color:var(--gold);text-align:center}
 </style>
 </head>
 <body>
-<header class="top"><b>سين جيم</b><span>تحدّى أصحابك والعب بالفريق</span></header>
 <div class="wrap" id="app"></div>
 <script>
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -157,7 +155,6 @@ function resetAll(){if(confirmed('استعادة البيانات الافترا
 function chPin(){go('np')}
 function setPin(){const v=$('np').value.trim();if(v.length<4)return;pin=v;try{localStorage.setItem('qz2_pin',v)}catch(e){}go('admin')}
 function imgUp(c,q,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);updQ(c,q,'img',cv.toDataURL('image/jpeg',.8),1)};im.src=r.result};r.readAsDataURL(f)}
-[...document.body.childNodes].forEach(n=>{if(n.id!=='app'&&n.nodeName!=='SCRIPT'&&n.nodeName!=='HEADER')n.remove()});
 draw();
 </script>
 </body>
